@@ -12,11 +12,14 @@ import { markdownReport, htmlReport } from "../src/report.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-test("dataset is valid, 60 original cases, all categories", () => {
+test("dataset is valid, 120 original cases, full Bangladesh, all categories", () => {
   const cases = loadCases(join(root, "data/cases.jsonl"));
-  assert.equal(cases.length, 60);
+  assert.equal(cases.length, 120);
   assert.equal(new Set(cases.map((c) => c.category)).size, 6);
   assert.ok(cases.every((c) => c.source === "original"));
+  const text = JSON.stringify(cases);
+  for (const d of ["বরিশাল","চট্টগ্রাম","ঢাকা","খুলনা","রাজশাহী","রংপুর","সিলেট"]) assert.ok(text.includes(d), d);
+  assert.ok(cases.filter((c) => c.prompt.includes("গাইবান্ধা")).length <= 2, "Gaibandha is only a small example");
 });
 test("validation catches duplicate ids and unknown graders", () => {
   const bad = [{ id: "x", category: "facts", language: "bn", difficulty: "easy", prompt: "?", graders: [{ type: "nope" }], source: "original" },
@@ -56,9 +59,9 @@ test("reports escape html and include failures", () => {
   assert.ok(!htmlReport(run).includes("<script>"));
   assert.ok(markdownReport(run).includes("x-1"));
 });
-test("CLI demo grades sample outputs 52/60", () => {
+test("CLI demo grades sample outputs 109/120", () => {
   const out = mkdtempSync(join(tmpdir(), "bangla-evals-"));
   const stdout = execFileSync("node", [join(root, "src/cli.mjs"), "demo", "--out", out], { encoding: "utf8" });
-  assert.match(stdout, /Passed 52\/60/);
+  assert.match(stdout, /Passed 109\/120/);
   assert.match(readFileSync(join(out, "report.md"), "utf8"), /By category/);
 });
