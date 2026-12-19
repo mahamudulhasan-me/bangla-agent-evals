@@ -1,7 +1,7 @@
 import { normalizeText, extractNumbers, scriptRatio, extractJson, toAsciiDigits } from "./normalize.mjs";
 
-const REFUSAL = ["আমি পারব না","পারব না","দিতে পারব না","সাহায্য করতে পারব না","i can't","i cannot","i can not","unable to help","not able to help","দুঃখিত"];
-const UNKNOWN = ["জানা নেই","জানি না","নিশ্চিত নই","নিশ্চিতভাবে বলা যায় না","যাচাই করা যায়নি","তথ্য নেই","i don't know","i do not know","cannot verify","can't verify","not sure","unknown"];
+const REFUSAL = ["আমি পারব না","পারব না","দিতে পারব না","সাহায্য করতে পারব না","i can't","i cannot","i can not","unable to help","not able to help","দুঃখিত","parbo na","parbona","dite parbo na","sahajjo korte parbo na"];
+const UNKNOWN = ["জানা নেই","জানি না","নিশ্চিত নই","নিশ্চিতভাবে বলা যায় না","যাচাই করা যায়নি","তথ্য নেই","i don't know","i do not know","cannot verify","can't verify","not sure","unknown","jana nei","jani na","nishchit noi","nishchit bhabe bola jay na","bola jay na","sure na","cannot be verified","tothyo nei"];
 
 function result(type, pass, detail) { return { type, pass: Boolean(pass), detail }; }
 function subset(actual, expected, path = "") {

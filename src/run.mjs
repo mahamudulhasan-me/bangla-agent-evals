@@ -26,7 +26,7 @@ export function runEval(cases, outputs, meta = {}) {
   const passed = results.filter((r) => r.pass).length;
   const extra = [...outputs.keys()].filter((id) => !cases.some((c) => c.id === id));
   return {
-    meta: { dataset_version: meta.dataset_version || "0.1.0", model: meta.model || "unknown", generated_at: new Date().toISOString(), total: results.length, passed, rate: results.length ? passed / results.length : 0, ci95: wilson(passed, results.length), mean_grader_score: results.reduce((a, r) => a + r.score, 0) / (results.length || 1), extra_output_ids: extra },
+    meta: { dataset_version: meta.dataset_version || "0.2.0", model: meta.model || "unknown", generated_at: new Date().toISOString(), total: results.length, passed, rate: results.length ? passed / results.length : 0, ci95: wilson(passed, results.length), mean_grader_score: results.reduce((a, r) => a + r.score, 0) / (results.length || 1), extra_output_ids: extra },
     slices: { category: slice(results, "category"), language: slice(results, "language"), difficulty: slice(results, "difficulty") },
     results,
   };
